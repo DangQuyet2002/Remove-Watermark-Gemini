@@ -742,10 +742,14 @@ async function copyImage(item, targetBtn = copyBtn) {
 }
 
 function downloadImage(item) {
+    if (!item.processedUrl) return;
     const a = document.createElement('a');
     a.href = item.processedUrl;
     a.download = `unwatermarked_${item.name.replace(/\.[^.]+$/, '')}.png`;
+    a.style.display = 'none';
+    document.body.appendChild(a);
     a.click();
+    a.remove();
 }
 
 function setupSlider() {
